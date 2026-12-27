@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createMatch,freshInput,addUnit} from '../src/game/state'
+import {createMatch,freshInput,addUnit,blocked,hasVision} from '../src/game/state'
 import {step} from '../src/game/simulation'
 import {canHit} from '../src/game/state'
 import {damage,castSummoner} from '../src/game/combat'
@@ -101,3 +101,52 @@ test('red and blue jungle buffs expose the expected combat effects for 45 second
 })
 
 const heroesAttack=(hero:number)=>[76,62,69][hero]
+
+
+test('fog of war hides distant enemies and a ward grants timed vision',()=>{
+ const m=createMatch(setup,91),player=m.units[0],enemy=m.units.find(u=>u.team===1&&u.kind==='hero')!
+ player.x=300;player.y=600;enemy.x=1900;enemy.y=600
+ assert.equal(hasVision(m,0,enemy),false)
+ const input=freshInput();input.ward={x:1840,y:600};step(m,input,()=>{})
+ assert.equal(m.wards.length,1)
+ assert.equal(hasVision(m,0,enemy),true)
+ for(let i=0;i<1400;i++)step(m,freshInput(),()=>{},true)
+ assert.equal(m.wards.length,0)
+ assert.equal(m.wardCharges[0],2)
+})
+
+test('ordinary movement collides with jungle walls while flash crosses them',()=>{
+ const m=createMatch(setup,92),player=m.units[0],wall=m.walls[0],input=freshInput()
+ player.x=wall.x-wall.w/2-80;player.y=wall.y
+ input.destination={x:wall.x+wall.w/2+100,y:wall.y}
+ for(let i=0;i<120;i++)step(m,input,()=>{})
+ assert.equal(blocked(m,player,player.radius),false)
+ assert.ok(player.x<wall.x-wall.w/2+player.radius+8)
+ const before=player.x
+ assert.equal(castSummoner(m,player,1,()=>{},{x:wall.x+wall.w/2+120,y:wall.y}),true)
+ assert.ok(player.x>before+180)
+})
+
+test('levels award skill points and Q/E/R can be upgraded',()=>{
+ const m=createMatch(setup,93),player=m.units[0],minion=addUnit(m,'soldier',1,player.x,player.y)
+ player.xp=player.level*42+33-1;minion.hp=1
+ damage(m,player,minion,99,()=>{})
+ assert.equal(player.level,2)
+ assert.equal(player.skillPoints,1)
+ const input=freshInput();input.upgrade=0;step(m,input,()=>{})
+ assert.equal(player.skillRanks[0],1)
+ assert.equal(player.skillPoints,0)
+})
+
+test('dead heroes show a revive timer and return to the fountain',()=>{
+ const m=createMatch(setup,94),player=m.units[0],enemy=m.units.find(u=>u.team===1&&u.kind==='hero')!
+ player.x=600;player.y=600;enemy.x=600;enemy.y=600
+ damage(m,enemy,player,9999,()=>{})
+ assert.equal(player.hp,0);assert.ok(player.dead>0)
+ for(const u of m.units)if(u.team===1&&u!==enemy)u.hp=0
+ const input=freshInput()
+ for(let i=0;i<300;i++){step(m,input,()=>{},false);if(player.dead===0)break}
+ assert.equal(player.hp,player.max)
+ assert.equal(player.dead,0)
+ assert.equal(player.x,118)
+})

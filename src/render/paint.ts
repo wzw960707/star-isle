@@ -89,6 +89,23 @@ export function makeTerrain(map:number){
    }
   }
  }
+ // Layered river gorge. The banks, current and bridge stones give the lane a
+ // readable elevation break instead of a field of repeated circles.
+ c.save();
+ c.fillStyle=map===1?'#558dc2':map===2?'#4e3f83':'#237f91';
+ c.beginPath();c.moveTo(1080,0);c.bezierCurveTo(1150,180,1128,330,1180,470);c.bezierCurveTo(1230,600,1125,760,1185,905);c.bezierCurveTo(1230,1010,1130,1120,1090,1200);c.lineTo(1310,1200);c.bezierCurveTo(1365,1090,1260,1010,1315,900);c.bezierCurveTo(1380,760,1265,600,1320,470);c.bezierCurveTo(1375,320,1300,150,1320,0);c.closePath();c.fill();
+ c.strokeStyle='#c6d18f';c.lineWidth=18;c.stroke();c.strokeStyle='#e7e6ae';c.lineWidth=5;c.stroke();
+ for(let y=46;y<1180;y+=48){const x=1200+Math.sin(y*.018)*70;c.globalAlpha=.45;line(c,x-48,y,x+35,y+10,'#9ff8e9',4);line(c,x-12,y+17,x+57,y+22,'#d6ffff',2)}
+ c.globalAlpha=1;
+ for(const y of [285,600,915]){c.fillStyle='#9d9274';c.fillRect(1080,y-36,240,72);for(let i=0;i<8;i++){const x=1090+i*30;tile(x,y-32,27,64,i%3);}}
+ c.restore();
+ // Raised jungle cliffs and hand-laid stone walls.
+ for(const w of [{x:475,y:420,w:250,h:38},{x:475,y:780,w:250,h:38},{x:1925,y:420,w:250,h:38},{x:1925,y:780,w:250,h:38},{x:875,y:330,w:42,h:230},{x:1525,y:870,w:42,h:230}]){
+  c.save();c.translate(w.x,w.y);c.fillStyle='#35535a88';c.beginPath();c.roundRect(-w.w/2+6,-w.h/2+9,w.w,w.h,10);c.fill();c.fillStyle='#778978';c.strokeStyle='#d3c795';c.lineWidth=3;c.beginPath();c.roundRect(-w.w/2,-w.h/2,w.w,w.h,9);c.fill();c.stroke();
+  for(let x=-w.w/2+12;x<w.w/2-4;x+=28){line(c,x,-w.h/2+5,x+6,w.h/2-5,'#536b6a',2);line(c,x+4,-w.h/2+8,x+18,-w.h/2+3,'#e8dda8',2)}c.restore()
+ }
+ // Fountain rune stones and cracks around both team nexuses.
+ for(const x of [118,2282]){c.save();c.translate(x,WORLD_MID);c.globalAlpha=.9;for(let i=0;i<3;i++){const a=i*TAU/3;c.save();c.translate(Math.cos(a)*105,Math.sin(a)*105);poly(c,'#6a7e84',[-13,25,-19,-6,-7,-31,12,-22,18,12], '#e5d9a1',2);line(c,-8,-8,8,10,'#b5ecdb',2);c.restore()}c.restore()}
  circle(c,WORLD_W/2,WORLD_MID,90,rock[3],rock[2],4);circle(c,WORLD_W/2,WORLD_MID,70,rock[4],rock[2],3)
  star(c,WORLD_W/2,WORLD_MID,68,rock[3],rock[2],8);star(c,WORLD_W/2,WORLD_MID,49,rock[4])
  for(const y of [175,545]){

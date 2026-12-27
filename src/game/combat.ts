@@ -9,11 +9,11 @@ export function heal(u:Unit,n:number,emit?:Emit) {
  if(amount>=12)emit?.({...pos(u),kind:'heal',color:'#93ffaf',text:'+'+Math.ceil(amount)})
 }
 function award(u:Unit,xp:number,emit:Emit) {
- if(u.kind!=='hero'||u.level>=6)return
+ if(u.kind!=='hero'||u.level>=15)return
  u.xp+=xp
- if(u.xp>=u.level*42+33) {
-  u.xp-=u.level*42+33;u.level++;u.max+=66;u.hp+=66;u.attack+=5
-  emit({...pos(u),kind:'level',r:60,color:'#fff39b',text:'Lv.'+u.level})
+ while(u.level<15&&u.xp>=u.level*42+33) {
+  u.xp-=u.level*42+33;u.level++;u.skillPoints++;u.max+=66;u.hp+=66;u.attack+=5
+  emit({...pos(u),kind:'level',r:60,color:'#fff39b',text:'Lv.'+u.level,big:true})
  }
 }
 function death(m:Match,u:Unit,v:Unit,emit:Emit) {
@@ -99,9 +99,10 @@ export function castSkill(m:Match,u:Unit,slot:number,emit:Emit,manual?:Point,loc
  const aim=manual??target??{x:u.x+u.facing*reach,y:u.y}
  const dir=dist(u,aim)>.1?direction(u,aim):{x:u.facing,y:0}
  const center=towards(u,dir,Math.min(reach,dist(u,aim)))
- const power=1+(u.level-1)*.08
+ const rank=u.skillRanks?.[slot]??0
+ const power=1+(u.level-1)*.04+rank*.12
  const haste=(itemStats(m).haste??0)+(u.team<2&&m.buffKind[u.team]==='blue'&&m.buff[u.team]>0?.2:0)
- u.skills[slot]=h.skills[slot][1]*(u.id===1&&m.relic===3?.87:1)*(1-Math.min(.4,haste))
+ u.skills[slot]=h.skills[slot][1]*(u.id===1&&m.relic===3?.87:1)*(1-Math.min(.4,haste))/(1+rank*.08)
  u.facing=Math.sign(dir.x)||u.facing;u.swing=.3
  if(u.id===1)m.casts++
  emit({...pos(u),kind:'skill',color:h.color,r:slot===2?95:48,big:slot===2,text:u.id===1?h.skills[slot][0]:undefined})

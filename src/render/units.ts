@@ -81,6 +81,7 @@ export function drawUnit(c:Ctx,u:Unit,time:number,motion:boolean,locked:boolean,
  c.save();c.translate(Math.round(u.x),Math.round(u.y));if(u.hidden)c.globalAlpha=.48
  oval(c,2,4,r*1.35,r*.62,'#1a295558')
  if(player||locked)oval(c,0,0,r*1.6,r*.8,player?'#fff77d44':'#ff5b2644',player?'#fffa74':'#ff5353',3)
+ if(hero&&u.team===1){oval(c,0,3,r*1.5,r*.82,'#ff3f5945','#ff667f',3);poly(c,'#b52f55',[-r*.8,-r*.25,-r*1.35,r*1.5,0,r*.86,r*1.35,r*1.5,r*.8,-r*.25],'#ffb0ad',2)}
  c.save()
  if(!building){
   c.translate(u.facing*(swing*8-(motion&&u.hurt>0?4:0)),bob)
