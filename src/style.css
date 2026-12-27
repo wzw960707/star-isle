@@ -244,3 +244,44 @@ main,.home,#battle{inset:0;min-width:0;max-width:100vw;max-height:100dvh}
 .skillslot{position:relative;display:flex;align-items:flex-end}
 .skillplus{cursor:pointer}
 .minivision{position:absolute;z-index:0;transform:translate(-50%,-50%);border:1px solid #b9f6ff66;border-radius:50%;background:#9ff8ff12;pointer-events:none}
+
+/* Commercial battle HUD foundation. The extra lower breathing room keeps
+   skill names and the six item slots inside the safe area on short screens. */
+.battle .bottomhud{
+  bottom:max(1.35em,calc(env(safe-area-inset-bottom) + .72em));
+  min-height:9.15em;
+  padding:.62em .72em 1.12em;
+  box-sizing:border-box;
+  border:1px solid #5d9fc7;
+  border-bottom:2px solid #d9af57;
+  border-radius:1.18em;
+  background:linear-gradient(180deg,#183d68f2 0%,#102d55f3 58%,#0b203ff5 100%);
+  box-shadow:inset 0 1px 0 #efffff66,inset 0 -16px 24px #050f27a8,0 8px 0 #08162d99,0 12px 24px #06132acc;
+  overflow:visible;
+}
+.battle .hero-hud{border-color:#b5d9ed;background:linear-gradient(145deg,#1b4773f5,#102848f5);box-shadow:inset 0 1px 0 #fff8c866,inset 0 -10px 18px #07162b99,0 3px #07162c}
+.battle .skillbar{gap:.64em;padding-bottom:1.05em;align-items:flex-end}
+.battle .skillbutton{background-image:linear-gradient(145deg,#304c78,#192c55);border-color:#ffe6a0;box-shadow:inset 0 1px 0 #fffbd977,0 4px #07162e,0 0 0 2px #315984,0 0 18px #49ddff1a;transition:filter .2s,transform .2s}
+.battle .skillbutton.ready:before{content:'';position:absolute;inset:-3px;border-radius:1.05em;border:1px solid #b8f7ff;box-shadow:0 0 12px #82edff99;pointer-events:none;animation:readySweep 2.8s linear infinite}
+.battle .skillbutton.cooldown:after{content:'';position:absolute;inset:0;border-radius:.82em;background:conic-gradient(from -90deg,#07152dcc 0 calc(var(--cooldown,0) * 1turn),transparent calc(var(--cooldown,0) * 1turn) 1turn);pointer-events:none}
+.battle .skillbutton em{z-index:2;background:linear-gradient(#122641b8,#09172dcc);text-shadow:0 2px 3px #000,0 0 8px #9eeaff;font-weight:1000}
+.battle .skillbutton small{bottom:-1.24em;padding:.1em .42em;border:1px solid #79b7d2;border-radius:.45em;background:#0b2342e8;color:#eafcff;text-shadow:0 2px 3px #081225;z-index:4}
+.battle .itemslots{gap:.35em;margin-top:.42em}
+.battle .itemslots button{display:grid;place-items:center;width:1.84em;height:1.84em;padding:0;border-color:#ffd875;background:linear-gradient(145deg,#35628a,#193d66);box-shadow:inset 0 1px 0 #eaffff66,0 2px #07162d}
+.battle .item-glyph,.battle .shop-glyph{width:100%;height:100%;filter:drop-shadow(0 2px 2px #07152b)}
+.battle .empty-glyph{font-size:1.25em;color:#9dc7dc;text-shadow:0 1px #07162d}
+.battle .goldpanel{border-color:#ffe698;background:linear-gradient(#24527c,#132f59);box-shadow:inset 0 1px 0 #fff7b766,0 3px #07162c,0 0 14px #ffe56822}
+.shop-item{position:relative;padding-left:3.35em!important;min-height:4.25em}
+.shop-glyph{position:absolute;left:.45em;top:.55em;width:2.45em;height:2.45em;border:1px solid #ffe18b;border-radius:.5em;background:#14355c}
+@keyframes readySweep{0%{transform:rotate(0deg);opacity:.42}50%{opacity:1}100%{transform:rotate(360deg);opacity:.42}}
+@media(max-width:700px){
+ .battle .bottomhud{bottom:max(.9em,calc(env(safe-area-inset-bottom) + .38em));min-height:7.55em;padding:.38em .42em .86em;border-radius:.9em}
+ .battle .skillbar{padding-bottom:.85em;gap:.14em}
+ .battle .skillbutton small{bottom:-1.08em;font-size:.48em;padding:.08em .22em}
+ .battle .itemslots{display:flex}
+ .battle .itemslots button{width:1.52em;height:1.52em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .battle .bottomhud{bottom:.55em;min-height:7.2em;padding-bottom:.75em}
+ .battle .skillbar{padding-bottom:.7em}
+}

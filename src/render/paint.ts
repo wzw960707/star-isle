@@ -34,10 +34,10 @@ export function crystal(c:Ctx,x:number,y:number,r:number,fill:string,deep:string
  poly(c,'#ffffff70',[x-r*.17,y,x+r*.52,y+r*.14,x,y+r*.96])
  star(c,x-r*.32,y-r*.49,r*.27,'#fff')
 }
-export function makeTerrain(map:number){
+export function makeTerrain(map:number,dpr=1){
  const canvas=document.createElement('canvas')
- const ratio=1.45
- canvas.width=WORLD_W*ratio;canvas.height=WORLD_H*ratio
+ const ratio=1.45*Math.min(2,Math.max(1,dpr))
+ canvas.width=Math.ceil(WORLD_W*ratio);canvas.height=Math.ceil(WORLD_H*ratio)
  const c=canvas.getContext('2d')!
  c.scale(ratio,ratio)
  c.lineJoin='round';c.lineCap='round'
@@ -96,6 +96,14 @@ export function makeTerrain(map:number){
  c.beginPath();c.moveTo(1080,0);c.bezierCurveTo(1150,180,1128,330,1180,470);c.bezierCurveTo(1230,600,1125,760,1185,905);c.bezierCurveTo(1230,1010,1130,1120,1090,1200);c.lineTo(1310,1200);c.bezierCurveTo(1365,1090,1260,1010,1315,900);c.bezierCurveTo(1380,760,1265,600,1320,470);c.bezierCurveTo(1375,320,1300,150,1320,0);c.closePath();c.fill();
  c.strokeStyle='#c6d18f';c.lineWidth=18;c.stroke();c.strokeStyle='#e7e6ae';c.lineWidth=5;c.stroke();
  for(let y=46;y<1180;y+=48){const x=1200+Math.sin(y*.018)*70;c.globalAlpha=.45;line(c,x-48,y,x+35,y+10,'#9ff8e9',4);line(c,x-12,y+17,x+57,y+22,'#d6ffff',2)}
+ for(let i=0;i<34;i++){
+  const y=18+i*35+(i%3)*7,x=1080+(i%2?1:-1)*(78+Math.sin(i*2.7)*18)
+  c.globalAlpha=.72;oval(c,x,y,5+rand()*8,3+rand()*4,rock[(i+1)%rock.length],rock[1],1.5)
+  c.globalAlpha=.28;line(c,x-3,y-1,x+5,y+2,'#f5ffff',1.5)
+ }
+ for(const lotus of [{x:1148,y:210},{x:1264,y:756},{x:1154,y:1045}]){
+  c.globalAlpha=.68;c.fillStyle='#8ee6c9';c.beginPath();c.ellipse(lotus.x,lotus.y,19,8,-.18,0,TAU);c.ellipse(lotus.x+11,lotus.y+3,15,7,.46,0,TAU);c.fill();c.globalAlpha=.9;circle(c,lotus.x+2,lotus.y-2,4,'#ffe894','#d48568',1)
+ }
  c.globalAlpha=1;
  for(const y of [285,600,915]){c.fillStyle='#9d9274';c.fillRect(1080,y-36,240,72);for(let i=0;i<8;i++){const x=1090+i*30;tile(x,y-32,27,64,i%3);}}
  c.restore();
