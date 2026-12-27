@@ -1,4 +1,7 @@
-export const W = 1280, H = 720, MID = H/2, STEP = 1/30
+// The canvas keeps a stable logical viewport while the simulation uses a larger world.
+// Keeping W/H unchanged preserves the public rendering/test contract.
+export const W = 1280, H = 720, MID = H/2
+export const WORLD_W = 2400, WORLD_H = 1200, WORLD_MID = WORLD_H/2, STEP = 1/30
 export const heroes = [
  {name:'赤焰',title:'焰尾剑士',role:'战士',animal:'fox',color:'#ff8547',hp:1140,speed:163,range:94,attack:76,interval:.66,
   style:'贴身连斩，护盾反打',skills:[
@@ -41,6 +44,20 @@ export const trails = [
  {name:'碧海',color:'#49fff2',cost:60},
  {name:'桃樱',color:'#ff89d8',cost:70},
  {name:'幻紫',color:'#b593ff',cost:95}
+]
+export type ItemStat = 'attack'|'speed'|'crit'|'ability'|'haste'|'health'|'armor'|'move'
+export interface ShopItem {name:string;icon:string;cost:number;desc:string;stats:Partial<Record<ItemStat,number>>}
+export const shopItems:ShopItem[] = [
+ {name:'长剑',icon:'blade',cost:350,desc:'攻击力 +18',stats:{attack:18}},
+ {name:'狂热短刃',icon:'blade',cost:650,desc:'攻击力 +12，攻速 +12%',stats:{attack:12,speed:.12}},
+ {name:'暴风大剑',icon:'blade',cost:900,desc:'攻击力 +38',stats:{attack:38}},
+ {name:'法力宝珠',icon:'gem',cost:400,desc:'法强 +24，技能急速 +8%',stats:{ability:24,haste:.08}},
+ {name:'秘法之书',icon:'hourglass',cost:800,desc:'法强 +48，技能急速 +12%',stats:{ability:48,haste:.12}},
+ {name:'守护铠甲',icon:'shield',cost:600,desc:'生命 +220，护甲 +18',stats:{health:220,armor:18}},
+ {name:'巨人腰带',icon:'heart',cost:900,desc:'生命 +420',stats:{health:420}},
+ {name:'疾行之靴',icon:'boot',cost:500,desc:'移动速度 +15%',stats:{move:.15}},
+ {name:'无尽星刃',icon:'blade',cost:1250,desc:'攻击力 +45，暴击 +20%',stats:{attack:45,crit:.2}},
+ {name:'星界护符',icon:'star',cost:1100,desc:'法强 +35，技能急速 +18%',stats:{ability:35,haste:.18}}
 ]
 export const skillKeys = ['Q','E','R'] as const
 export const fmtTime = (n:number) => [Math.floor(n/60),Math.floor(n%60)].map(v=>String(Math.max(0,v)).padStart(2,'0')).join(':')

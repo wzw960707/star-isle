@@ -1,4 +1,4 @@
-import {arenas,MID,W} from './data'
+import {arenas,WORLD_MID,WORLD_W} from './data'
 import {addUnit,type Match,type Team,type Emit,dist,sign,pos,home,random,clamp,structure,color} from './state'
 import {heal} from './combat'
 
@@ -8,7 +8,7 @@ export function spawn(m:Match,emit:Emit){
   for(const t of [0,1] as const){
    for(const side of [-1,1,0]){
     const elite=!side&&m.wave%3===0
-    const a=addUnit(m,elite?'elite':'soldier',t,home(t)+sign(t)*((m.wave===1?211:58)+(side?0:-43)),MID+side*35)
+    const a=addUnit(m,elite?'elite':'soldier',t,home(t)+sign(t)*((m.wave===1?211:58)+(side?0:-43)),WORLD_MID+side*35)
     if(m.time>116){a.max+=140;a.hp=a.max;a.attack+=16}
    }
   }
@@ -17,7 +17,7 @@ export function spawn(m:Match,emit:Emit){
   m.nextFruit+=17+random(m)*7
   const side=random(m)<.5?-1:1
   for(const t of [0,1]){
-   const fruit={x:W/2+sign(t)*(161+random(m)*86),y:MID+side*154}
+   const fruit={x:WORLD_W/2+sign(t)*(161+random(m)*86),y:WORLD_MID+side*154}
    if(m.fruit.length<4&&!m.fruit.some(f=>dist(f,fruit)<110))m.fruit.push(fruit)
   }
  }
@@ -31,7 +31,7 @@ export function spawn(m:Match,emit:Emit){
  if(m.map===0)a.active=true
  else addUnit(m,'boss',2,a.x,a.y)
  emit({...pos(a),kind:'spawn',color:'#ffe253',r:98,big:true})
- emit({...pos(a),kind:'alert',color:'#ffe253',text:(a.y<MID?'上方':'下方')+(m.map===0?'星坛开启，站入金圈召唤卫士':'星岩守卫降临，留意红圈')})
+ emit({...pos(a),kind:'alert',color:'#ffe253',text:(a.y<WORLD_MID?'上方':'下方')+(m.map===0?'星坛开启，站入金圈召唤卫士':'星岩守卫降临，留意红圈')})
 }
 export const durability=(m:Match,t:Team)=>m.units.reduce((sum,u)=>sum+(u.team===t&&structure(u)?u.hp:0),0)
 export function objectives(m:Match,dt:number,emit:Emit){

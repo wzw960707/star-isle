@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createMatch,freshInput} from '../src/game/state'
+import {createMatch,freshInput,addUnit} from '../src/game/state'
 import {step} from '../src/game/simulation'
+import {canHit} from '../src/game/state'
+import {damage,castSummoner} from '../src/game/combat'
+import {buyItem,sellItem} from '../src/game/items'
 import {newProfile,settle,purchase,claim,tasks} from '../src/profile'
 import {decode,load,save,KEY,BACKUP} from '../src/storage'
 
@@ -52,3 +55,49 @@ test('purchase and claim enforce ownership and completion',()=>{
  const p=newProfile();assert.equal(purchase(p,'relic',1),true);assert.equal(p.relic,1);assert.equal(purchase(p,'relic',1),false)
  assert.equal(claim(p,'day','join'),false);p.day.games=1;assert.equal(claim(p,'day','join'),true);assert.equal(claim(p,'day','join'),false)
 })
+
+test('brushes hide champions outside and reveal them inside',()=>{
+ const m=createMatch(setup,77),input=freshInput(),player=m.units[0],enemy=m.units.find(u=>u.team===1&&u.kind==='hero')!,b=m.brushes[0]
+ player.x=b.x-260;player.y=b.y;enemy.x=b.x;enemy.y=b.y
+ step(m,input,()=>{})
+ assert.equal(enemy.hidden,true)
+ assert.equal(canHit(m,player,enemy),false)
+ player.x=b.x;player.y=b.y
+ step(m,input,()=>{})
+ assert.equal(player.brushId,b.id)
+ assert.equal(canHit(m,player,enemy),true)
+})
+
+test('turret aggro switches to a champion that damages an enemy champion',()=>{
+ const m=createMatch(setup,78),player=m.units[0],tower=m.units.find(u=>u.team===1&&u.kind==='tower')!,enemy=m.units.find(u=>u.team===1&&u.kind==='hero')!
+ player.x=tower.x-80;player.y=tower.y;enemy.x=tower.x;enemy.y=tower.y;tower.focus=0
+ damage(m,player,enemy,10,()=>{})
+ assert.equal(tower.focus,player.id)
+})
+
+test('last hit awards match gold and shop changes combat stats with six slots',()=>{
+ const m=createMatch(setup,79),player=m.units[0],minion=addUnit(m,'soldier',1,player.x,player.y)
+ const before=m.gold;minion.x=player.x;minion.y=player.y;minion.hp=1;damage(m,player,minion,99,()=>{})
+ assert.equal(m.gold,before+21);assert.equal(player.cs,1)
+ assert.equal(buyItem(m,0),true);assert.equal(m.items.length,1);assert.ok(player.attack>heroesAttack(setup.hero))
+ assert.equal(sellItem(m,0),true);assert.equal(m.items.length,0)
+})
+
+test('recall completes after three seconds and flash uses its own cooldown',()=>{
+ const m=createMatch(setup,80),input=freshInput(),player=m.units[0];player.x=450;player.y=300;player.hp=player.max/2;input.destination={x:900,y:300};input.recall=true
+ step(m,input,()=>{});assert.ok(player.recall>0)
+ for(let i=0;i<100;i++)step(m,input,()=>{})
+ assert.equal(player.x,118);assert.equal(player.hp,player.max)
+ const before=player.x;assert.equal(castSummoner(m,player,1,()=>{}, {x:player.x+300,y:player.y}),true);assert.ok(player.x>before+200);assert.ok(player.summoner[1]>0)
+})
+
+test('red and blue jungle buffs expose the expected combat effects for 45 seconds',()=>{
+ const m=createMatch(setup,81),player=m.units[0],red=m.units.find(u=>u.kind==='boss'&&u.buffKind==='red')!,enemy=m.units.find(u=>u.team===1&&u.kind==='hero')!
+ red.x=player.x;red.y=player.y;red.hp=1;damage(m,player,red,99,()=>{})
+ assert.equal(m.buffKind[0],'red');assert.ok(m.buff[0]>=44)
+ enemy.x=player.x;enemy.y=player.y;damage(m,player,enemy,1,()=>{});assert.ok(enemy.slow>0)
+ const blue=m.units.find(u=>u.kind==='boss'&&u.buffKind==='blue')!;blue.hp=1;blue.x=player.x;blue.y=player.y;damage(m,player,blue,99,()=>{})
+ assert.equal(m.buffKind[0],'blue');assert.ok(m.buff[0]>=44)
+})
+
+const heroesAttack=(hero:number)=>[76,62,69][hero]

@@ -68,13 +68,17 @@ function boss(c:Ctx,time:number){
  crystal(c,0,-68,15,'#fff17e','#dd4e2b')
  star(c,0,-15,11,'#ffcd51')
 }
-export function drawUnit(c:Ctx,u:Unit,time:number,motion:boolean,locked:boolean){
+export function drawTurretRange(c:Ctx,u:Unit,alert=false){
+ if(u.kind!=='tower'||u.hp<=0)return
+ c.save();c.setLineDash(alert?[10,7]:[5,9]);c.globalAlpha=alert?.72:.28;c.beginPath();c.arc(u.x,u.y,u.range,0,TAU);c.strokeStyle=alert?'#ff3f4f':'#dff8ff';c.lineWidth=alert?5:2;c.stroke();c.setLineDash([]);c.restore()
+}
+export function drawUnit(c:Ctx,u:Unit,time:number,motion:boolean,locked:boolean,visible=true){
  const player=u.id===1,hero=u.kind==='hero',building=structure(u)
- if(!u.hp&&!building)return
+ if(!visible||!u.hp&&!building)return
  const team=color(u.team),r=u.radius,moving=u.vx||u.vy
  const bob=motion?(moving?Math.sin(time*17+u.id)*3:Math.sin(time*3+u.id)*1.6):0
  const swing=motion?Math.sin(u.swing/.3*Math.PI):0
- c.save();c.translate(Math.round(u.x),Math.round(u.y))
+ c.save();c.translate(Math.round(u.x),Math.round(u.y));if(u.hidden)c.globalAlpha=.48
  oval(c,2,4,r*1.35,r*.62,'#1a295558')
  if(player||locked)oval(c,0,0,r*1.6,r*.8,player?'#fff77d44':'#ff5b2644',player?'#fffa74':'#ff5353',3)
  c.save()

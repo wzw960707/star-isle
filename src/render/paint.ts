@@ -1,4 +1,4 @@
-import {H,MID,W} from '../game/data'
+import {WORLD_H,WORLD_MID,WORLD_W} from '../game/data'
 
 export type Ctx=CanvasRenderingContext2D
 export const TAU=2*Math.PI
@@ -37,7 +37,7 @@ export function crystal(c:Ctx,x:number,y:number,r:number,fill:string,deep:string
 export function makeTerrain(map:number){
  const canvas=document.createElement('canvas')
  const ratio=1.45
- canvas.width=W*ratio;canvas.height=H*ratio
+ canvas.width=WORLD_W*ratio;canvas.height=WORLD_H*ratio
  const c=canvas.getContext('2d')!
  c.scale(ratio,ratio)
  c.lineJoin='round';c.lineCap='round'
@@ -51,56 +51,56 @@ export function makeTerrain(map:number){
   line(c,x+r,y+2,x+w-6,y+2,'#ffffff58',3)
   if(rand()<.28)poly(c,rock[2],[x+w/3,y+h,x+w/3+10,y+h-10,x+w/3+7,y+h])
  }
- c.fillStyle=grass[0];c.fillRect(0,0,W,H)
+ c.fillStyle=grass[0];c.fillRect(0,0,WORLD_W,WORLD_H)
  for(let i=0;i<400;i++){
   c.globalAlpha=.14+rand()*.22
-  oval(c,rand()*W,rand()*H,30+rand()*84,12+rand()*43,grass[i%3+1])
+  oval(c,rand()*WORLD_W,rand()*WORLD_H,30+rand()*84,12+rand()*43,grass[i%3+1])
  }
  c.globalAlpha=1
  for(let i=0;i<2050;i++){
-  const x=rand()*W,y=rand()*H,s=3+rand()*6
+  const x=rand()*WORLD_W,y=rand()*WORLD_H,s=3+rand()*6
   poly(c,grass[2+i%3]+'96',[x-s,y,x-s*1.5,y-s,x,y-2,x+2,y-s,x+s,y-s*.7,x+s*.5,y])
   if(i%5===0)circle(c,x+6,y+2,1.8,map===2?'#ffb9ff':i%10?'#fff9d9':'#fff35a')
  }
  // Low garden walls around the only lane. Thin tile joints preserve spell contrast.
  for(const sign of [-1,1]){
-  const y=MID+sign*92
+  const y=WORLD_MID+sign*92
   for(let i=0;i<32;i++){
    c.fillStyle=grass[3];c.fillRect(i*40,y-6,40,22)
    tile(i*40,y-9,40,19,rand()<.24?2:3)
   }
  }
  for(let j=0;j<4;j++){
-  for(let i=-1;i<17;i++)tile(i*80+(j%2)*40,MID-82+j*41,80,41,rand()<.28?4:3)
+   for(let i=-1;i<31;i++)tile(i*80+(j%2)*40,WORLD_MID-82+j*41,80,41,rand()<.28?4:3)
  }
  for(let i=0;i<100;i++){
-  const x=rand()*W,y=MID+(i%2?1:-1)*(87+rand()*25)
+  const x=rand()*WORLD_W,y=WORLD_MID+(i%2?1:-1)*(87+rand()*25)
   oval(c,x,y,8+rand()*21,4+rand()*9,grass[i%3])
  }
  for(let i=0;i<2;i++){
   for(const x of [118,363]){
-   const px=i?W-x:x,r=x===118?99:68
-   circle(c,px,MID+6,r,rock[0])
-   circle(c,px,MID,r,rock[2],rock[1],3)
-   circle(c,px,MID,r*.86,rock[3],rock[4],5)
-   circle(c,px,MID,r*.73,rock[4],i?'#ed8966':'#50bdd1',5)
+   const px=i?WORLD_W-x:x,r=x===118?99:68
+   circle(c,px,WORLD_MID+6,r,rock[0])
+   circle(c,px,WORLD_MID,r,rock[2],rock[1],3)
+   circle(c,px,WORLD_MID,r*.86,rock[3],rock[4],5)
+   circle(c,px,WORLD_MID,r*.73,rock[4],i?'#ed8966':'#50bdd1',5)
    for(let i=0;i<12;i++){
-    const a=i*TAU/12;line(c,px+Math.cos(a)*r*.82,MID+Math.sin(a)*r*.82,px+Math.cos(a)*r,MID+Math.sin(a)*r,rock[1],2)
+    const a=i*TAU/12;line(c,px+Math.cos(a)*r*.82,WORLD_MID+Math.sin(a)*r*.82,px+Math.cos(a)*r,WORLD_MID+Math.sin(a)*r,rock[1],2)
    }
   }
  }
- circle(c,640,MID,90,rock[3],rock[2],4);circle(c,640,MID,70,rock[4],rock[2],3)
- star(c,640,MID,68,rock[3],rock[2],8);star(c,640,MID,49,rock[4])
+ circle(c,WORLD_W/2,WORLD_MID,90,rock[3],rock[2],4);circle(c,WORLD_W/2,WORLD_MID,70,rock[4],rock[2],3)
+ star(c,WORLD_W/2,WORLD_MID,68,rock[3],rock[2],8);star(c,WORLD_W/2,WORLD_MID,49,rock[4])
  for(const y of [175,545]){
-  circle(c,640,y+4,93,rock[0]);circle(c,640,y,91,rock[1],rock[2],3)
-  circle(c,640,y,78,grass[3],rock[3],4)
-  circle(c,640,y,68,grass[2],rock[2],2)
+  circle(c,WORLD_W/2,y+4,93,rock[0]);circle(c,WORLD_W/2,y,91,rock[1],rock[2],3)
+  circle(c,WORLD_W/2,y,78,grass[3],rock[3],4)
+  circle(c,WORLD_W/2,y,68,grass[2],rock[2],2)
   for(let i=0;i<16;i++){
-   const a=i*TAU/16,x=640+Math.cos(a)*84,b=y+Math.sin(a)*84
+   const a=i*TAU/16,x=WORLD_W/2+Math.cos(a)*84,b=y+Math.sin(a)*84
    star(c,x,b,i%4?5:10,i%4?rock[3]:rock[4],rock[1])
   }
-  star(c,640,y,50,grass[1],grass[3],5)
-  if(map===2)for(let i=0;i<10;i++)crystal(c,640+(i-5)*26,y+(y===175?-85:85)+rand()*16,10+rand()*21,'#efa1ff','#7947be')
+  star(c,WORLD_W/2,y,50,grass[1],grass[3],5)
+  if(map===2)for(let i=0;i<10;i++)crystal(c,WORLD_W/2+(i-5)*26,y+(y===285?-85:85)+rand()*16,10+rand()*21,'#efa1ff','#7947be')
  }
  function tree(x:number,y:number,s:number){
   c.save();c.translate(x,y);c.scale(s,s)
@@ -119,8 +119,8 @@ export function makeTerrain(map:number){
   c.restore()
  }
  for(let i=0;i<26;i++){
-  tree(i*54,24+rand()*23,.6+rand()*.54);tree(i*54,H-6+rand()*22,.67+rand()*.75)
+  tree(i*54,24+rand()*23,.6+rand()*.54);tree(i*54,WORLD_H-6+rand()*22,.67+rand()*.75)
  }
- for(let i=0;i<11;i++){tree(-11,70*i,.64+rand()*.3);tree(W+14,i*70,.63+rand()*.3)}
+ for(let i=0;i<18;i++){tree(-11,70*i,.64+rand()*.3);tree(WORLD_W+14,i*70,.63+rand()*.3)}
  return canvas
 }
