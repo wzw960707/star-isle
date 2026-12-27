@@ -1,0 +1,23 @@
+{
+  "name": "star-isle",
+  "version": "1.0.0",
+  "description": "星岛乱斗 · 原创 Q 版 3v3 星坛攻防",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "e2e": "playwright test",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.20.8",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "license": "UNLICENSED"
+}

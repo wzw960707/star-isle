@@ -1,0 +1,2 @@
+import {chromium} from '@playwright/test';import {writeFileSync} from 'node:fs'
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.goto('http://127.0.0.1:5173/');await p.evaluate(()=>localStorage.clear());await p.reload();await p.locator('[data-act="start"]').click();await p.waitForTimeout(5500);const raw=await p.evaluate(()=>localStorage.getItem('star-isle:profile:1'));writeFileSync('/tmp/star-save.json',raw);console.log('len',raw.length);await b.close()

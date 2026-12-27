@@ -1,0 +1,42 @@
+const g=(key:string,c:string,d:string,e:string)=>`<linearGradient id="i-${key}" x2=".2" y2="1"><stop stop-color="${c}"/><stop offset=".55" stop-color="${d}"/><stop offset="1" stop-color="${e}"/></linearGradient>`
+const gold='url(#i-au)',blue='url(#i-bl)',silver='url(#i-ag)',red='url(#i-re)',leather='url(#i-br)',purple='url(#i-pu)',paper='url(#i-pa)'
+const star=(x:number,y:number,r:number,fill=gold)=>`<path transform="translate(${x} ${y})scale(${r/20})" d="M0-21L7-8L22-6L11 5L13 20L0 13L-13 20L-11 5L-22-6L-7-8Z" fill="${fill}" stroke-width="3"/>`
+const sparkle=(x:number,y:number,s:number)=>`<path transform="translate(${x} ${y})scale(${s})" d="M0-15Q2-1 12 0Q2 1 0 15Q-2 1-12 0Q-2-1 0-15" fill="white" stroke="none"/>`
+const sword=`<path d="M45 70V22L55 4L66 22V70Z" fill="${silver}"/><path d="M54 19V64L49 60V26Z" stroke="none" fill="white"/><path d="M50 68H60V93H50Z" fill="${leather}"/><path d="M29 55L55 63L81 55L76 70L55 78L32 70Z" fill="${gold}"/><path d="M55 58L65 68L55 77L45 68Z" fill="${blue}" stroke-width="3"/>`
+const icons:Record<string,string>={
+ coin:`<circle cx="50" cy="50" r="43" fill="${gold}" stroke="#9a5219"/><circle cx="50" cy="50" r="33" fill="#ea8b16" stroke="#ffef8a" stroke-width="5"/>${star(50,49,26,'#ffdd50')}${sparkle(21,24,1)}`,
+ gem:`<path d="M8 40L30 15H72L94 40L51 90Z" fill="${blue}" stroke="#0b508e"/><path d="M8 40L29 17L37 40L51 87L63 40L72 17L93 40Z" fill="#57fcff" stroke="none"/><path d="M35 40L51 17L65 40Z" fill="#fff" stroke="none"/><path d="M37 40H63L51 83Z" fill="#36bdfc" stroke="none"/>${sparkle(30,22,1.1)}`,
+ task:`<g transform="rotate(12 50 50)"><path d="M16 17H78V81H23L16 74H8Z" fill="${paper}"/><path d="M18 9H77Q90 9 83 25H12Q5 13 18 9Z" fill="${gold}"/><path d="M16 74Q27 78 19 87H75Q82 86 79 72H20Z" fill="${gold}"/><path d="M25 40H58M25 50H62M25 60H43" fill="none" stroke="#ad6a3b" stroke-width="5"/><path d="M58 72L51 95L65 90L79 93L76 73Z" fill="${red}"/><circle cx="67" cy="66" r="17" fill="${red}"/>${star(67,65,10)}</g>${sparkle(22,30,.85)}`,
+ trophy:`<path d="M31 24H6Q6 56 38 56M72 24H94Q94 56 65 56" fill="none" stroke-width="14"/><path d="M31 24H6Q6 56 38 56M72 24H94Q94 56 65 56" fill="none" stroke="#ffbd23" stroke-width="6"/><path d="M44 54H57L60 74L76 80V90H24V80L40 74Z" fill="${gold}"/><path d="M20 14H80Q80 67 50 67Q20 67 20 14Z" fill="${gold}"/><path d="M16 19V10H84V19Z" fill="#ffeb72"/>${star(50,39,15,blue)}${sparkle(27,27,1)}`,
+ season:`<path d="M26 52L15 89L35 82L44 96L55 55L66 94L76 82L93 88L75 46Z" fill="${red}"/><path d="M14 18L50 7L86 18L81 61L50 82L19 61Z" fill="${gold}"/><path d="M24 26L50 16L77 26L71 55L50 70L30 55Z" fill="${blue}" stroke-width="3"/><path d="M29 39L5 25L11 51L36 62M72 39L95 25L89 51L65 62" fill="${gold}"/>${star(50,42,20)}${sparkle(31,25,.75)}`,
+ gift:`<path d="M50 33Q4 34 18 11Q33-2 50 33Q67-2 82 11Q97 34 50 33Z" fill="${red}"/><path d="M12 42H88V90H12Z" fill="${red}"/><path d="M6 29H94V50H6Z" fill="#ff7651"/><path d="M40 28H60V90H40Z" fill="${gold}"/>${star(50,36,16)}`,
+ hero:`<path d="M34 33Q28-3 63 6Q93 15 89 57L71 43L69 52Q60 22 34 33Z" fill="${red}"/><path d="M36 22Q50 4 70 25Q54 16 36 22Z" fill="#ffb459" stroke="none"/><path d="M15 52Q20 19 51 23Q76 24 81 56L77 77L51 92L17 84Z" fill="${silver}"/><path d="M19 52L67 60L59 85L20 81Z" fill="#253054"/><path d="M13 46L66 56L75 49L64 72L42 91L39 64L10 57Z" fill="${gold}"/><path d="M27 46L40 26L38 50" fill="white" stroke="none"/><path d="M62 53L87 39L83 62L64 77L59 66Z" fill="${gold}"/><circle cx="62" cy="60" r="10" fill="${blue}"/>${sparkle(34,36,.75)}`,
+ gear:`<path d="M16 29L50 18L84 29Q83 75 50 90Q17 75 16 29Z" fill="${blue}"/><g transform="rotate(-43 50 50)translate(-5)">${sword}</g><g transform="rotate(43 50 50)translate(-5)">${sword}</g>${sparkle(61,38,1)}`,
+ bag:`<path d="M15 47H85L94 79L84 87H10L6 75Z" fill="${leather}"/><path d="M18 33Q50 12 82 33V83Q82 92 50 91Q18 92 18 83Z" fill="${leather}"/><rect x="10" y="11" width="80" height="25" rx="11" fill="url(#i-mint)"/><path d="M20 33V16M68 31V15" stroke="#a35526" stroke-width="9"/><path d="M27 64H74V85H27Z" fill="#e7953c"/><path d="M14 46Q14 28 50 28Q86 28 86 46L79 58L50 66L20 58Z" fill="${paper}"/><path d="M42 53H58V72H42Z" fill="${gold}"/>${sparkle(22,43,.8)}`,
+ shop:`<path d="M15 32H85V86H15Z" fill="${leather}"/><path d="M24 38H75V73H24Z" fill="#452c45"/><path d="M11 72H90V88H11Z" fill="${gold}"/><path d="M23 12H78L94 39Q96 58 73 51Q62 60 50 51Q38 60 27 51Q4 58 6 39Z" fill="${red}"/><path d="M34 15H45L40 45Q37 54 24 47ZM58 15H68L79 47Q66 55 61 46Z" fill="#fff3bf" stroke="none"/>${star(50,27,17)}<path d="M35 63H63V72H35Z" fill="#ffcc49" stroke-width="3"/>${sparkle(25,28,.8)}`,
+ book:`<g transform="rotate(-12 50 50)"><rect x="16" y="9" width="69" height="82" rx="9" fill="${blue}"/><rect x="20" y="74" width="65" height="15" rx="6" fill="${paper}"/><path d="M30 14V70" stroke="#1b589a"/>${star(54,43,20)}</g>`,
+ shield:`<path d="M10 20L50 7L90 20Q90 74 50 95Q10 74 10 20Z" fill="${gold}"/><path d="M23 28L50 18L77 28Q77 65 50 82Q23 65 23 28Z" fill="${blue}"/>${star(50,46,18)}`,
+ blade:`<g transform="rotate(40 50 50)translate(-5)">${sword}</g>${sparkle(65,36,1.1)}`,
+ boot:`<path d="M13 14H59L65 59L83 66Q98 75 87 87H17L22 56Z" fill="${leather}"/><path d="M8 13H62V33H8ZM17 80H90V92H17Z" fill="${gold}"/><path d="M47 54L85 23L77 49L46 65Z" fill="${silver}"/>${star(43,50,14)}`,
+ hourglass:`<path d="M22 17Q22 46 46 50Q22 54 22 83H78Q78 54 54 50Q78 46 78 17Z" fill="${purple}"/><path d="M13 8H87V20H13ZM13 80H87V92H13ZM30 79L50 59L70 79Z" fill="${gold}"/>${sparkle(50,32,1)}`,
+ heart:`<path d="M50 90Q-8 50 13 24Q29 5 50 26Q71 5 87 24Q108 50 50 90Z" fill="${red}"/>${sparkle(32,32,1.14)}`,
+}
+export function atlas(){return `<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+ ${g('au','#fff593','#ffbe27','#e17d12')}${g('ag','#fff','#d4f0ff','#638ecb')}${g('bl','#92ffff','#25bdfb','#1959bb')}${g('re','#ff9e70','#ff453c','#a21547')}${g('br','#ffbf4c','#bf6330','#71304a')}${g('pu','#faf','#c25bef','#5d2fce')}${g('pa','#fffcda','#ffd980','#e99746')}${g('mint','#acf579','#4ed195','#027d89')}
+ ${Object.entries(icons).map(([id,s])=>`<symbol id="i-${id}" viewBox="-3 -3 106 106"><g stroke="#392442" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${s}</g></symbol>`).join('')}
+ </defs></svg>`}
+const paths:Record<string,string>={
+ close:'M6 6l12 12M6 18L18 6',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',plus:'M5 12h14M12 5v14',pause:'M8 5v14m8-14v14',play:'M6 4l13 8-13 8z',
+ volume:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6M16 15l6-6',
+ settings:'M10 2h4l.6 2.4 2 .9L19 4l2 3-1.2 2.4.7 2 2 .6-.3 3-2.4.3-1.5 2 .8 2-3.1 2-2-1.6h-4L8 21.4l-3-2 .7-2.3-1.4-1.8L2 15l-.2-3 2.1-.6.7-2L3 7l2-3 2.4 1.3 2-.9zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+ info:'M12 17v-5M12 7.5V8M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',help:'M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ swap:'M3 8h17l-4-4M21 16H4l4 4',check:'M4 13l5 5L21 6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',
+ history:'M3 4v6h6M4 9a9 9 0 1 1 0 7M12 7v6l4 2',swords:'M3 3l4 1 13 16M4 19L20 3l-1 5L5 21M3 14l6 7m6 0 6-7M3 3l1 5 12 12',edit:'M4 16L17 3l4 4-13 13H4ZM14 6l4 4',down:'M4 8l8 8 8-8',expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5'
+}
+export const icon=(name:string)=>icons[name]?`<svg class="item" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-${name}"/></svg>`:`<svg class="line" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]??paths.info}"/></svg>`
+export const skillIcon=(hero:number,i:number)=>{
+ const s=['M4 27Q8 13 31 4L18 13L23 12Q12 17 4 27M12 27L26 15L21 22Z','M6 7L17 4L28 7Q27 23 17 29Q7 23 6 7ZM17 8V24L24 10Z','M5 14Q12-1 29 10Q14 6 14 15Q9 26 26 21Q17 33 7 24Q-1 18 15 9Z',
+ 'M3 26L20 9L16 8L31 3L26 18L25 12L10 28L15 20Z','M3 9L19 6L29 15L17 27L4 24L15 17L7 18L12 13Z','M2 15L12 3L12 10L7 11L2 20ZM12 22L25 5L24 16L20 14L13 27ZM22 26L30 15L30 24L27 22Z',
+ 'M3 27L13 18L9 18L19 9L15 9L28 3L26 15L23 12L21 22L17 20L13 30Z','M13 5H21V13H29V21H21V29H13V21H5V13H13Z','M16 2L20 11L31 12L23 19L26 30L16 24L6 30L9 19L1 12L12 11Z'][hero*3+i]
+ return `<svg class="spell" viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff1bc" stroke="#fff" stroke-linejoin="round" stroke-width="1.2" fill-rule="evenodd" d="${s}"/></svg>`
+}

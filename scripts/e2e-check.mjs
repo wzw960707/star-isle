@@ -1,0 +1,20 @@
+import {chromium} from '@playwright/test'
+const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+const page=await browser.newPage({viewport:{width:1440,height:900}})
+const errors=[];page.on('pageerror',e=>errors.push('page:'+e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console:'+m.text())})
+await page.goto('http://127.0.0.1:5173/'); await page.waitForTimeout(200)
+const q=async s=>page.locator('[data-act="'+s+'"]').first().click()
+console.log('title',await page.title(),'home',await page.locator('.home').count(),'start',await page.locator('[data-act="start"]').count())
+for(const action of ['heroes','loadout','bag','shop','quests','season','achievements','history','guide','settings','profile','maps']){
+ await q(action);console.log(action,'panel',await page.locator('.panel').count(),'text',(await page.locator('.panel').innerText()).slice(0,35).replaceAll('\n','/'));await q('close')
+}
+await q('maps');await q('close')
+await q('start'); await page.waitForTimeout(700)
+console.log('battle',await page.locator('#battle').count(),'canvas',await page.locator('canvas').count(),'timer',await page.locator('.timer').innerText())
+await page.keyboard.press('q');await page.keyboard.press('e');await page.waitForTimeout(100)
+await page.locator('[data-battle="pause"]').click();console.log('pause',(await page.locator('.panel').innerText()).slice(0,70));await q('resume')
+await page.keyboard.down('d');await page.waitForTimeout(900);await page.keyboard.up('d');await page.waitForTimeout(200)
+console.log('timeAfterMove',await page.locator('.timer').innerText(),'events',await page.locator('.event').innerText())
+await page.screenshot({path:'/tmp/battle.png'})
+console.log('errors',errors)
+await browser.close()
